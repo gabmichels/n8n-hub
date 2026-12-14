@@ -60,6 +60,16 @@
     reverse_proxy fider:3000
 }
 
+# RnbBox
+# Proxied whole to RnbBox's own edge, which does all of its routing (configured in the rnbbox repository).
+# The two meet on the rnbbox_front network and nowhere else. flush_interval -1 keeps the audio stream unbuffered.
+# Uses placeholder when not configured (won't match any real requests)
+{$RNBBOX_HOST:rnbbox.disabled.local} {
+    reverse_proxy rnbbox-edge:80 {
+        flush_interval -1
+    }
+}
+
 # Kiori public workspace proxy
 # Handles two types of domains:
 #   1. Subdomains: {handle}.kiori.co (wildcard DNS → this server)
