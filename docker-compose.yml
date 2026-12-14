@@ -159,8 +159,11 @@ services:
       - KIORI_WEB_URL=${KIORI_WEB_URL:-https://cw-rag-kiori-multiworkspace.web.app}
       - KIORI_WEB_HOST=${KIORI_WEB_HOST:-cw-rag-kiori-multiworkspace.web.app}
       - KIORI_VERIFY_DOMAIN_URL=${KIORI_VERIFY_DOMAIN_URL:-http://localhost:3000/api/internal/verify-domain}
+      # RnbBox (separate repository, reached over rnbbox_front)
+      - RNBBOX_HOST=${RNBBOX_HOST:-rnbbox.disabled.local}
     networks:
       - infra_network
+      - rnbbox_front
     depends_on:
       n8n-hub:
         condition: service_healthy
@@ -181,3 +184,11 @@ volumes:
 networks:
   infra_network:
     driver: bridge
+  # Shared with RnbBox's edge container only. This project owns it; RnbBox's Compose joins it as an external
+  # network and trusts forwarded client addresses from this subnet.
+  rnbbox_front:
+    name: rnbbox_front
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.89.1.0/24
