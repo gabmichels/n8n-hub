@@ -70,6 +70,11 @@
     }
 }
 
+# The www name only sends people to the one real address.
+www.{$RNBBOX_HOST:rnbbox.disabled.local} {
+    redir https://{$RNBBOX_HOST:rnbbox.disabled.local}{uri} permanent
+}
+
 # Kiori public workspace proxy
 # Handles two types of domains:
 #   1. Subdomains: {handle}.kiori.co (wildcard DNS → this server)
